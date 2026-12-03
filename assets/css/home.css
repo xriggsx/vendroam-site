@@ -208,7 +208,7 @@ html { scroll-padding-top: 84px; }
 .price-card h3 { font-size: 30px; }
 .price-card p { margin: 0; color: var(--ink-dim); line-height: 1.6; }
 .price-card .kicker-badge { margin-bottom: 0; }
-.price-card.founding {
+.price-card.highlight {
   background: radial-gradient(90% 80% at 100% 0%, rgba(255,122,41,.22), transparent 60%), var(--panel);
   border-color: rgba(255,150,70,.45);
 }
