@@ -74,7 +74,7 @@ html { scroll-padding-top: 84px; }
 .hero2 .lede { margin: 0; font-size: 18px; }
 .hero2-ctas { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; margin-top: 30px; }
 .btn-lg { font-size: 16px; padding: 16px 28px; }
-.hero2-small { margin: 16px 0 0; font-size: 14px; color: var(--ink-dim); }
+.hero2-small { margin: 16px 0 0; text-wrap: balance; font-size: 14px; color: var(--ink-dim); }
 .text-link { color: var(--accent-2); font-weight: 700; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 
