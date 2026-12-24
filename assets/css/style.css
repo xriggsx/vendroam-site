@@ -140,6 +140,13 @@ h1,h2,h3{
 .hero h1{font-size:clamp(38px,5.2vw,58px);margin-bottom:20px;}
 .hero-ctas{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap;}
 .play-badge img{height:54px;width:auto;}
+/* Both store badges, 40px tall (Apple's minimum on screen). The Play image has transparent
+   padding baked in (1/6 of its height), so it's drawn at 60px and pulled in by 10px a side. */
+.store-badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+.store-badges a{display:block;}
+.store-badges img{display:block;width:auto;max-width:none;}
+.store-badges .app-store-badge img{height:40px;}
+.store-badges .play-badge img{height:60px;margin:-10px;}
 
 /* ---- vendor-type marquee ---- */
 .marquee{

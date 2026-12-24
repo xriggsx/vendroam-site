@@ -74,8 +74,7 @@ html { scroll-padding-top: 84px; }
 .hero2 .lede { margin: 0; font-size: 18px; }
 .hero2-ctas { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; margin-top: 30px; }
 .btn-lg { font-size: 16px; padding: 16px 28px; }
-.play-link img { height: 48px; width: auto; display: block; }
-.hero2-small { margin: 16px 0 0; font-size: 14px; color: var(--ink-dim); }
+.hero2-small { margin: 16px 0 0; text-wrap: balance; font-size: 14px; color: var(--ink-dim); }
 .text-link { color: var(--accent-2); font-weight: 700; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 
@@ -208,7 +207,7 @@ html { scroll-padding-top: 84px; }
 .price-card h3 { font-size: 30px; }
 .price-card p { margin: 0; color: var(--ink-dim); line-height: 1.6; }
 .price-card .kicker-badge { margin-bottom: 0; }
-.price-card.founding {
+.price-card.highlight {
   background: radial-gradient(90% 80% at 100% 0%, rgba(255,122,41,.22), transparent 60%), var(--panel);
   border-color: rgba(255,150,70,.45);
 }
@@ -289,7 +288,7 @@ details p { margin: 0 0 18px; color: var(--ink-dim); line-height: 1.65; max-widt
   .scrolly-phone { display: none; }
   .step2 { min-height: 0; opacity: 1; padding: 22px 20px 22px 70px; }
   .step2-shot {
-    display: block; width: 100%; max-width: 240px; margin-top: 16px;
+    display: block; width: 100%; height: auto; max-width: 240px; margin-top: 16px;
     border-radius: 18px; border: 6px solid #050302; box-shadow: 0 20px 40px -20px rgba(0,0,0,.8);
   }
   .sticky-cta { display: flex; }
