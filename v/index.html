@@ -15,6 +15,9 @@
   .follow-hero{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;}
   .follow-card{max-width:420px;text-align:center;}
   .follow-card p.lede{margin-left:auto;margin-right:auto;}
+  .follow-card .store-badges{justify-content:center;margin-top:32px;}
+  .follow-card .store-badges [hidden]{display:none;}
+  .paste-help{margin:16px 0 0;font-size:14.5px;color:var(--ink-dim);}
 </style>
 </head>
 <body>
@@ -38,11 +41,15 @@
     </a>
     <h1 style="font-size:clamp(26px,5vw,34px);">A vendor wants you to follow them.</h1>
     <p class="lede" style="margin-top:16px;">A local vendor uses VendRoam to share their live location — get the app to see them on the map, get pinged when they're nearby, and never lose track of them again. Free, no account needed.</p>
-    <div class="hero-ctas" style="justify-content:center;margin-top:28px;">
+    <div class="store-badges">
+      <a class="app-store-badge" id="app-store-link" href="https://apps.apple.com/app/id6833766779">
+        <img src="../assets/img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40">
+      </a>
       <a class="play-badge" id="play-link" href="https://play.google.com/store/apps/details?id=com.vendroam.app">
-        <img src="../assets/img/play-badge.png" alt="Get it on Google Play">
+        <img src="../assets/img/play-badge.png" alt="Get it on Google Play" width="155" height="60">
       </a>
     </div>
+    <p class="paste-help" id="paste-help" hidden>After installing, open VendRoam and tap Paste to follow this vendor.</p>
   </div>
 </div>
 
@@ -58,6 +65,59 @@
     var referrer = encodeURIComponent("vendor_id=" + vendorId);
     var url = "https://play.google.com/store/apps/details?id=com.vendroam.app&referrer=" + referrer;
     document.getElementById("play-link").setAttribute("href", url);
+  })();
+</script>
+
+<script>
+  // iPhones have no install referrer, so the App Store button copies the vendor's link first. On
+  // first open the iPhone app offers a Paste button that reads it and follows the vendor.
+  (function () {
+    var appStore = document.getElementById("app-store-link");
+    var ua = navigator.userAgent;
+    // iPadOS reports itself as a Mac, but Macs have no touch screen.
+    var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (isApple) {
+      document.getElementById("play-link").hidden = true;
+      document.getElementById("paste-help").hidden = false;
+    } else if (/Android/.test(ua)) {
+      appStore.hidden = true;
+    }
+
+    function copyFallback(text) {
+      var box = document.createElement("textarea");
+      box.value = text;
+      box.readOnly = true;
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px;";
+      document.body.appendChild(box);
+      box.select();
+      box.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); } catch (e) { /* the App Store still opens */ }
+      box.remove();
+    }
+
+    appStore.addEventListener("click", function (event) {
+      var id = window.location.pathname.split("/").filter(Boolean).pop();
+      // Same rule as the apps' isPlausibleVendorId. Otherwise copy nothing, just open the store.
+      if (!id || id === "v" || !/^[A-Za-z0-9]+$/.test(id)) return;
+      event.preventDefault();
+
+      var left = false;
+      function openStore() {
+        if (left) return;
+        left = true;
+        window.location.href = appStore.href;
+      }
+      // Leaving straight away can cancel the copy, so wait for it, but never longer than 400 ms.
+      setTimeout(openStore, 400);
+
+      var text = "https://vendroam.netlify.app/v/" + id;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () { copyFallback(text); }).then(openStore);
+      } else {
+        copyFallback(text);
+        openStore();
+      }
+    });
   })();
 </script>
 
