@@ -115,7 +115,7 @@
     </a>
     <div class="nav-links">
       <a class="nav-keep" href="start.html">Setup guide</a>
-      <a class="btn nav-cta" href="https://play.google.com/store/apps/details?id=com.vendroam.app">Get the app</a>
+      <a class="btn nav-cta" href="start.html#get-app">Get the app</a>
     </div>
   </div>
 </nav>
@@ -202,9 +202,10 @@
 </footer>
 
 <script>
-  // Same QR content as the app's printed barcode (PlayStoreLink.kt in the app), so a scan
-  // opens Google Play and follows the vendor automatically on first open.
-  var PLAY = "https://play.google.com/store/apps/details?id=com.vendroam.app&referrer=";
+  // Same QR content as both apps' barcodes (Android: BarcodeContent.kt). With VendRoam installed a
+  // scan opens it on the vendor; otherwise the /v/ page sends iPhones to the App Store and Android
+  // phones to Google Play. Printed signs rely on this address: never change it.
+  var VENDOR_LINK = "https://vendroam.netlify.app/v/";
 
   function vendorIdFrom(text) {
     var t = text.trim();
@@ -255,7 +256,7 @@
       setStatus("The QR code maker didn't load. Check your internet connection and reload the page.", "bad");
       return;
     }
-    box.innerHTML = qrSvg(PLAY + encodeURIComponent("vendor_id=" + id));
+    box.innerHTML = qrSvg(VENDOR_LINK + id);
     if (!name) {
       setStatus("Add the name of your truck, van or stall to finish your sign.", "bad");
       return;
