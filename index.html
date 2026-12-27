@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="VendRoam: your regulars get a ping when you're nearby">
 <meta property="og:description" content="Customers scan your code once. From then on their phone pings when you're close, and one tap tells every follower where you are.">
-<meta property="og:image" content="/assets/img/icon.png">
+<meta property="og:image" content="https://vendroam.cunningcreekstudios.com/assets/img/icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -250,6 +250,7 @@
           <h3>VendRoam for vendors</h3>
           <ul class="ticks">
             <li>7 day free trial</li>
+            <li>Renews monthly after the trial unless you cancel</li>
             <li>No commissions on your sales</li>
             <li>No lock in. Cancel any time in the App Store or Google Play, wherever you subscribed.</li>
             <li>Set up your vendor and build your menu before you pay anything</li>
@@ -290,7 +291,7 @@
         <details><summary>Can I see who my customers are or where they live?</summary><p>No. You never see your followers' names, phones or locations. You only see how many followers you have. That protects them, and it means you're never holding anyone's personal details.</p></details>
         <details><summary>What do you store about me?</summary><p>Your business details, your menu, and your contact info, which is whatever you choose to enter. Your location is only stored while you're live. There's no account or password. Your phone is linked to your vendor, and a recovery code lets you move it to a new phone.</p></details>
         <details><summary>How do I pay, and do you see my card?</summary><p>Your subscription goes through the App Store on iPhone or Google Play on Android. We never see your card details. No commissions, no lock in, cancel any time.</p></details>
-        <details><summary>Can I delete everything?</summary><p>Yes. Settings, Danger Zone, Delete. It removes your vendor, menu and photos for good.</p></details>
+        <details><summary>Can I delete everything?</summary><p>Yes. Settings, Edit, Danger Zone, Delete My Vendor. It removes your vendor, menu and photos for good.</p></details>
       </div>
 
       <div class="panel" role="tabpanel" id="panel-customer" aria-labelledby="tab-customer" hidden>
@@ -309,7 +310,7 @@
       <h2>Good to <span class="grad-text">know.</span></h2>
       <div class="qa">
         <details><summary>Do my customers need to download an app?</summary><p>Yes, the free VendRoam app, from the App Store on iPhone or Google Play on Android. They never pay, and there's no account to make.</p></details>
-        <details><summary>What about customers with iPhones?</summary><p>VendRoam is on the App Store. iPhone customers who already have it follow you by scanning your code in the app or tapping your link. If they don't have it yet, send them your link: it takes them to the App Store, and after installing they follow you with one tap.</p></details>
+        <details><summary>What about customers with iPhones?</summary><p>VendRoam is on the App Store. They can scan your sign or tap your link. If they don't have the app, it takes them to the App Store, and after installing they tap Paste to follow you.</p></details>
         <details><summary>Do I have to keep the app open on shift?</summary><p>Yes, keep it on screen while you work. Your screen stays on by itself during a shift, so there's nothing to do, and it locks normally when you end the shift. Popping into another app, like your card reader, is fine. Your shift only ends on its own if VendRoam is out of sight for 30 minutes in a row, in case you forgot to end it. Tap Start Shift and you're live again.</p></details>
         <details><summary>I'm parked in the same spot every week. Is it still worth it?</summary><p>Yes. Tap Send Announcement when you open and every follower knows you're there, even if you never move.</p></details>
         <details><summary>Can new customers find me without my code?</summary><p>No, on purpose. There's no directory, so you're never listed next to competitors. New followers come from your code, your link, and customers sharing them.</p></details>
@@ -362,15 +363,14 @@
 
 <script>
 (function () {
-  var PLAY = "https://play.google.com/store/apps/details?id=com.vendroam.app";
   var GET_APP = "https://vendroam.cunningcreekstudios.com/start.html";
 
-  // QR codes: the closing call to action opens the setup guide, which has both store badges.
-  // The mini counter sign in step 3 matches the real sign (Play listing).
+  // QR codes: both open the setup guide, which has both store badges. The mini counter sign in
+  // step 3 is only an example, so it has no vendor of its own.
   window.addEventListener("load", function () {
     if (typeof QRCode !== "function") return;
     new QRCode(document.getElementById("cta-qr"), { text: GET_APP, width: 76, height: 76, colorDark: "#241407", colorLight: "#F5E6D2", correctLevel: QRCode.CorrectLevel.M });
-    new QRCode(document.getElementById("sign-qr"), { text: PLAY, width: 96, height: 96, colorDark: "#1F0F06", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M });
+    new QRCode(document.getElementById("sign-qr"), { text: GET_APP, width: 96, height: 96, colorDark: "#1F0F06", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M });
   });
 
   // Chapter rail and phone chips: highlight the chapter in view, slide the rail marker to it.
