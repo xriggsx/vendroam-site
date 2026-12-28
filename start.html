@@ -19,6 +19,9 @@
   .start-hero{padding:64px 0 40px;text-align:center;}
   .start-hero h1{font-size:clamp(40px,6vw,68px);}
   .start-hero .lede{margin:18px auto 0;}
+  .start-hero .store-badges{justify-content:center;gap:14px;margin-top:26px;}
+  .start-hero .app-store-badge img{height:48px;}
+  .start-hero .play-badge img{height:72px;margin:-12px;}
   .offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px;}
   .offer div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left;}
   .offer b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:26px;font-weight:800;color:var(--accent-2);line-height:1.05;margin-bottom:6px;}
@@ -40,6 +43,7 @@
   .small{font-size:13.5px;}
 
   @media (max-width:760px){
+    .start-hero{padding-top:40px;}
     .offer{grid-template-columns:1fr;}
     .gs-step{grid-template-columns:1fr;gap:12px;}
   }
@@ -75,6 +79,10 @@
   <div class="container">
     <h1>Get started in <span class="grad-text">15 minutes.</span></h1>
     <p class="lede">Set up VendRoam, start your free trial, and put your sign on the counter. Everything on this page you can do from your phone, in your own time.</p>
+    <div class="store-badges">
+      <a class="app-store-badge" href="https://apps.apple.com/app/id6833766779"><img src="assets/img/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vendroam.app"><img src="assets/img/play-badge.png" alt="Get it on Google Play" width="186" height="72"></a>
+    </div>
     <div class="offer">
       <div><b>Free to set up</b><span>Build your vendor and menu for free, for as long as you like. It stays private, just for you, until you start your trial.</span></div>
       <div><b>7 day free trial</b><span>After that it renews each month for less than a coffee a week. Cancel at least a day before the trial ends and you won't be charged. Cancel any time in the App Store or Google Play.</span></div>
